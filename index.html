@@ -1,0 +1,202 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>اختبار التربية الإسلامية</title>
+<meta name="claude:search" content="اختبار عربي من اختيار من متعدد لمادة التربية الإسلامية للصف الحادي عشر، الفصل الأول، الوحدتان الأولى والثانية. يجيب الطالب فيرى التصحيح والشرح فوراً ثم العلامة ومراجعة الدروس.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<style>
+/* layout: one centred reading column; lesson index on home, one question per screen */
+:root{--bg:#f3f6f4;--card:#ffffff;--fg:#14282a;--muted:#54696a;--line:#cfdcd8;--accent:#0f5f5c;--on:#ffffff;--brass:#8a6420;--good:#1d6b3a;--goodbg:#e3f2e7;--bad:#a3302a;--badbg:#fbe9e7;
+--display:"Amiri","Traditional Arabic",serif;--body:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a1b;--card:#152426;--fg:#e6efec;--muted:#9db2b0;--line:#2b4143;--accent:#6fc7bd;--on:#08201f;--brass:#d9b36a;--good:#86d6a0;--goodbg:#163524;--bad:#f2a29b;--badbg:#3d1f1d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a1b;--card:#152426;--fg:#e6efec;--muted:#9db2b0;--line:#2b4143;--accent:#6fc7bd;--on:#08201f;--brass:#d9b36a;--good:#86d6a0;--goodbg:#163524;--bad:#f2a29b;--badbg:#3d1f1d;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:17px/1.8 var(--body);direction:rtl}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 48px}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:24px}
+nav a{flex:1;text-align:center;padding:10px 4px;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--accent);border-color:var(--accent);font-weight:600}
+h1,h2{font-family:var(--display);line-height:1.5;margin:0 0 8px;text-wrap:balance}
+h1{font-size:2.1rem}h2{font-size:1.45rem;margin-top:28px}
+p{margin:0 0 12px}.muted{color:var(--muted)}
+button,.btn{font:600 1rem var(--body);min-height:48px;padding:8px 22px;border-radius:8px;border:2px solid var(--accent);background:var(--accent);color:var(--on);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.ghost,.btn.ghost{background:transparent;color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+ol.lessons{list-style:none;padding:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px}
+ol.lessons li{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;border-top:1px solid var(--line)}
+ol.lessons li:first-child{border-top:0}
+ol.lessons span:last-child{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+progress{width:100%;height:8px;accent-color:var(--accent)}
+fieldset{border:0;padding:0;margin:0}
+legend{font:700 1.4rem/1.7 var(--display);padding:0;margin-bottom:14px}
+.opt{display:flex;gap:12px;align-items:center;min-height:52px;padding:10px 14px;margin-bottom:10px;background:var(--card);border:2px solid var(--line);border-radius:10px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.opt:has(input:checked){border-color:var(--accent)}
+.opt.opt.good{border-color:var(--good);background:var(--goodbg)}
+.opt.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt b{margin-inline-start:auto;white-space:nowrap}
+.fb{border-radius:10px;padding:12px 16px;margin-top:8px}
+.fb.good{background:var(--goodbg)}.fb.bad{background:var(--badbg)}
+.fb strong{display:block}
+.score{font:700 3.6rem/1.3 var(--display);color:var(--accent)}
+.miss{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.weak{color:var(--bad);font-weight:600}
+</style>
+<div class="wrap">
+<nav aria-label="التنقل"><a href="#home">الرئيسية</a><a href="#exam">الاختبار</a><a href="#results">النتائج</a><a href="#about">حول</a></nav>
+<main id="app"></main>
+</div>
+<script>
+// Each question: [stem, correct, wrong, wrong, wrong, explanation]
+const L=[
+{u:1,t:"سورة آل عمران (102-105)",p:6,q:[
+["ما أساس وحدة الأمة وقوتها كما تبيّنه الآيات الكريمة؟","التمسك بالإسلام","كثرة العدد","وفرة المال","وحدة اللهجة","أمرت الآيات بالاعتصام بحبل الله ونبذ أسباب الفرقة."],
+["ما المقصود بـ«حبل الله» في قوله تعالى: ﴿واعتصموا بحبل الله﴾؟","دين الله تعالى","صلة القرابة","العهد بين القبائل","قوة الجيش","حبل الله هو دينه الذي يجب التمسك به."],
+["ما معنى «شَفا» في الآيات الكريمة؟","حافة الشيء وطرفه","العلاج من المرض","وسط الطريق","أعلى الجبل","شفا الشيء حافته وطرفه."],
+["أيّ موضوع تناولته الآية (104) من سورة آل عمران؟","الدعوة إلى الخير","تقوى الله تعالى","أحكام الصيام","قسمة الميراث","الآية (102) في التقوى، و(104) في الدعوة إلى الخير، و(105) في الاعتبار من الأمم السابقة."],
+["بماذا سمّى النبي صلى الله عليه وسلم سورتي البقرة وآل عمران؟","الزهراوين","المعوذتين","السبع المثاني","المسبّحات","قال صلى الله عليه وسلم: «اقرؤوا الزهراوين»، ومعنى الزهراء المضيئة."]]},
+{u:1,t:"الحديث الشريف: اتقاء الشبهات",p:12,q:[
+["من الصحابي راوي حديث «إن الحلال بيّن وإن الحرام بيّن»؟","النعمان بن بشير","أبو موسى الأشعري","حذيفة بن اليمان","زيد بن ثابت","رواه النعمان بن بشير الأنصاري رضي الله عنه، والحديث متفق عليه."],
+["ما المقصود بـ«الحِمى» الوارد في الحديث الشريف؟","أرض محمية يُمنع دخولها إلا بإذن","مرض يرفع حرارة الجسم","سوق يجتمع فيه الناس","بيت يسكنه الراعي","شبّه الحديث محارم الله بالحمى الذي لا يجوز تعديه."],
+["ما المضغة التي إذا صلحت صلح الجسد كله؟","القلب","اللسان","العقل","العين","قال صلى الله عليه وسلم: «ألا وهي القلب»."],
+["ما معنى «يوشك» في قوله: «يوشك أن يرتع فيه»؟","يكاد","يرفض","ينسى","يتأخر","يوشك أي يكاد ويقترب."],
+["ما الخُلق الذي يحثّ عليه الحديث عند اشتباه الأمر؟","الورع وترك الشبهات","الإقدام دون سؤال","تقليد أكثر الناس","تأجيل التوبة","من اتقى الشبهات فقد استبرأ لدينه وعرضه."]]},
+{u:1,t:"من صور الضلال",p:20,q:[
+["ماذا يسمى أن يقصد الإنسان بعبادته مدح الناس؟","الرياء","الشرك الأكبر","الكفر الاعتقادي","النفاق الاعتقادي","الرياء من الشرك الأصغر."],
+["ما حكم من ترك صيام رمضان تكاسلاً دون إنكار لفرضيته؟","عاصٍ مرتكب كبيرة وليس بكافر","كافر خارج من الإسلام","لا إثم عليه","منافق نفاقاً اعتقادياً","تلزمه التوبة وقضاء ما فاته."],
+["أيّ الآتي من الكفر الاعتقادي؟","إنكار فريضة الصلاة","التكاسل عن أداء الصلاة","سباب المسلم","شرب الخمر مع الإقرار بحرمته","إنكار ركن من أركان الإسلام كفر اعتقادي مخرج من الملة."],
+["ما الشرك الأكبر؟","أن يجعل الإنسان مع الله إلهاً آخر","أن يرائي الإنسان في صلاته","أن يخلف وعده","أن يؤخر الصلاة","وهو أعظم المعاصي ويُخرج صاحبه من الإسلام."],
+["ما الذي يُعلّق على الشخص أو الشيء لجلب الحظ أو دفع الضرر؟","التميمة","الرقعة","الصدقة","النذر","التميمة من الأفعال التي وصفها الشرع بأنها شرك."]]},
+{u:1,t:"كرامة الإنسان في الشريعة الإسلامية",p:26,q:[
+["أيّ الآتي يدل على أن تكريم الإنسان في الإسلام عام؟","يشمل البشر جميعاً دون تمييز بسبب الدين أو اللون أو العرق","يقتصر على المسلمين","يرتبط بالقدرة الجسدية","يتفاوت بحسب النسب","التكريم مطلق للبشرية جمعاء."],
+["أيّ الآتي من مظاهر تكريم الله تعالى للإنسان؟","خلقه في أحسن تقويم","إعفاؤه من التكليف","منحه الخلود في الدنيا","تفضيل بعض الأعراق على بعض","قال تعالى: ﴿لقد خلقنا الإنسان في أحسن تقويم﴾."],
+["بِمَ يتفاضل الناس في قوله صلى الله عليه وسلم: «لا فضل لعربي على أعجمي...»؟","بالتقوى","بالنسب","باللون","بالمال","الناس من آدم وآدم من تراب، ولا فضل إلا بالتقوى."],
+["قوله تعالى: ﴿لا إكراه في الدين﴾ يدل على مبدأ:","حرية الاعتقاد","التكافل المالي","طاعة الوالدين","حفظ المال","أعطى الإسلام الإنسان الحق في اختيار دينه."],
+["أيّ الآتي تشريع لحفظ كرامة الإنسان؟","تحريم السخرية والتنابز بالألقاب","إباحة الاستهزاء بالمخالف","تقييد التعبير المنضبط","منع التعارف بين الشعوب","حرّم الإسلام كل ما يهين الإنسان."]]},
+{u:1,t:"الزواج: مشروعيته ومقدماته",p:31,q:[
+["أيّ الآتي من حِكم مشروعية الزواج؟","منح النفس السكينة والمودة","التفاخر بالنسب","زيادة المال","الاستغناء عن الأقارب","من حِكمه أيضاً بقاء النوع الإنساني وعفة النفس وتوثيق الصلة بين الناس."],
+["ما معنى «الباءة» في حديث «يا معشر الشباب من استطاع منكم الباءة فليتزوج»؟","الاستطاعة","السفر","العلم","الوظيفة","فسّر الكتاب الباءة بالاستطاعة."],
+["ما الأساس الذي أوصى الحديث الشريف بتقديمه عند اختيار الزوجة؟","الدين","المال","الجمال","الحسب","قال صلى الله عليه وسلم: «فاظفر بذات الدين»."],
+["كيف عرّف قانون الأحوال الشخصية الأردني الزواج؟","عقد بين رجل وامرأة","وعد غير ملزم","اتفاق مالي بين أسرتين","فترة تعارف","الزواج عقد بين رجل وامرأة لتكوين أسرة."],
+["قوله تعالى: ﴿وجعل لكم من أزواجكم بنين وحفدة﴾ يدل على حكمة:","إعمار الأرض وبقاء النوع الإنساني","تنمية المال","طلب العلم","صلة الجيران","بالزواج يستمر النسل وتُعمر الأرض."]]},
+{u:1,t:"الجهاد في الإسلام",p:37,q:[
+["ما الأصل في حكم الجهاد بمعناه الخاص؟","فرض كفاية","فرض عين في كل حال","مندوب","مباح","يصير فرض عين في حالات معينة كإعلان الدولة النفير العام."],
+["من المسؤول عن الجهاد بالنفس (القتال)؟","الدولة لا الأفراد","كل فرد من تلقاء نفسه","كل جماعة على حدة","التجار","لا يحل الخروج إليه دون إذن ولي الأمر."],
+["التزام القانون ومساعدة المحتاجين تدخل في:","الجهاد بمعناه العام","الجهاد بمعناه الخاص","الجهاد بالنفس","النفير العام","الجهاد العام بذل الوسع في فعل ما أمر الله به."],
+["ما حالة تحوّل الجهاد إلى فرض عين مما يأتي؟","إعلان الدولة النفير العام","رغبة أحد الأفراد في القتال","حلول موسم الحج","قيام بعض المسلمين به","إذا قام به بعض المسلمين بقي فرض كفاية."],
+["أيّ الآتي من مراتب الجهاد بمعناه الخاص؟","الجهاد بالمال","قتال المسالمين","الاعتداء على المدنيين","الغدر بالعهود","من مراتبه: النفس، والمال، والكلمة."]]},
+{u:2,t:"جهود علماء المسلمين في خدمة القرآن الكريم",p:44,q:[
+["من الخليفة الذي أمر بجمع القرآن الكريم في مصحف واحد أول مرة؟","أبو بكر الصديق","عمر بن الخطاب","عثمان بن عفان","علي بن أبي طالب","أشار عمر بالجمع فأمر به أبو بكر رضي الله عنهما."],
+["من الصحابي الذي كُلّف بجمع القرآن ثم بنسخه؟","زيد بن ثابت","حذيفة بن اليمان","النعمان بن بشير","خالد بن الوليد","لملازمته رسول الله صلى الله عليه وسلم ودقة فهمه وحفظه."],
+["ما سبب نسخ المصاحف في عهد عثمان رضي الله عنه؟","اختلاف الناس في قراءة القرآن","استشهاد القراء في حروب الردة","ضياع المصحف الأول","قلة الكتّاب","أشار حذيفة بن اليمان بالنسخ لما رأى الاختلاف في القراءة."],
+["عند مَن حُفظ المصحف بعد وفاة عمر رضي الله عنه؟","السيدة حفصة","السيدة عائشة","زيد بن ثابت","ابن عباس","حُفظ عند أم المؤمنين حفصة بنت عمر."],
+["كيف كانت المصاحف المنسوخة في عهد عثمان؟","خالية من التنقيط وعلامات الإعراب","منقوطة ومشكولة","مقسمة إلى أجزاء ملونة","مترجمة إلى لغات أخرى","اعتادت العرب الكتابة دون تنقيط."]]},
+{u:2,t:"العزيمة والرخصة",p:50,q:[
+["أيّ الآتي مثال على الرخصة؟","قصر الصلاة الرباعية في السفر","أداء الصلوات الخمس تامة في أوقاتها","صيام المقيم الصحيح رمضان","غسل القدمين في الوضوء","الرخصة حكم شُرع للتخفيف في حالات خاصة."],
+["ما العزيمة؟","الأحكام الأصلية التي شرعها الله لعامة المكلفين","الأحكام المخففة لأصحاب الأعذار","ما يلزم الإنسان به نفسه من نذر","العادات المستحسنة","مثل أداء الصلوات في أوقاتها وصيام رمضان."],
+["متى يجوز ترك العزيمة؟","عند وجود عذر شرعي","متى رغب المكلف","عند الانشغال بالتجارة","لا يجوز مطلقاً","العزيمة هي الأصل، ولا تترك إلا لعذر شرعي."],
+["ما البديل المشروع عن الوضوء عند فقدان الماء؟","التيمم","المسح على الخفين","تأخير الصلاة أياماً","ترك الصلاة","التيمم رخصة عند فقدان الماء أو تعذر استعماله."],
+["ما المقصد من تشريع الرخص؟","التيسير ورفع المشقة","إسقاط التكاليف كلها","زيادة العبادات","تمييز الناس بعضهم عن بعض","شُرعت الرخص تحقيقاً لمبدأ اليسر."]]},
+{u:2,t:"معركة مؤتة (8 هـ)",p:55,q:[
+["ما السبب المباشر لمعركة مؤتة؟","قتل مبعوث رسول الله صلى الله عليه وسلم الحارث بن عمير","نقض قريش صلح الحديبية","حصار المدينة المنورة","الاعتداء على قافلة تجارية","قتله أحد أمراء الروم على الشام خلافاً لما جرت به العادة مع الرسل."],
+["من أول قائد عيّنه رسول الله صلى الله عليه وسلم على جيش مؤتة؟","زيد بن حارثة","جعفر بن أبي طالب","عبد الله بن رواحة","الحارث بن عمير","ثم جعفر، ثم عبد الله بن رواحة."],
+["كم كان عدد جيش المسلمين في مؤتة؟","ثلاثة آلاف","ثلاثمئة","عشرة آلاف","ألف","جهّز النبي صلى الله عليه وسلم جيشاً قوامه ثلاثة آلاف مقاتل."],
+["من الذي شجّع المسلمين على الإقدام عند معان؟","عبد الله بن رواحة","الحارث بن عمير","النعمان بن بشير","أبو موسى الأشعري","قال: ما نقاتل الناس بعدد ولا قوة ولا كثرة."],
+["أيّ الآتي من وصايا النبي صلى الله عليه وسلم للجيش؟","ألا يقتلوا وليداً","أن يقطعوا الأشجار","أن يغدروا بالعدو","أن يمثّلوا بالقتلى","أوصى: لا تغلّوا ولا تغدروا ولا تمثّلوا ولا تقتلوا وليداً."]]},
+{u:2,t:"المحرمات من النساء",p:60,q:[
+["متى تحرم الربيبة (بنت الزوجة من زوج سابق)؟","بالدخول بأمها","بمجرد العقد على أمها","بمجرد خطبة أمها","لا تحرم أبداً","لا يكفي العقد وحده في تحريم الربيبة."],
+["أيّ الآتي يجوز للرجل الزواج بها؟","بنت خالته","خالته","بنت أخته","جدته","بنات العمات والخالات يجوز الزواج بهن."],
+["ما سبب تحريم زوجة الأب؟","المصاهرة","القرابة","الرضاع","تحريم مؤقت","تحرم بمجرد العقد، دخل بها الأب أو لم يدخل."],
+["متى تحرم أم الزوجة على الرجل؟","بمجرد العقد على ابنتها","بعد الدخول بابنتها فقط","بعد ولادة الأولاد","لا تحرم","التحريم يحصل بمجرد العقد على الزوجة."],
+["أيّ أسباب التحريم الآتية مؤبد؟","القرابة والمصاهرة والرضاع","السفر والمرض","الخطبة والسفر","اختلاف البلد","سبب التحريم المؤبد ثابت لا يزول."]]},
+{u:2,t:"التعايش الإنساني",p:66,q:[
+["السماح لأهل الديانات الأخرى بممارسة شعائرهم مثال على:","التعايش الديني","التعايش الاقتصادي","التعايش السياسي","التعايش الدولي","ويشمل حرية الاعتقاد وعدم الاعتداء على أماكن العبادة."],
+["قوله تعالى: ﴿خلقكم من نفس واحدة﴾ يدل على مبدأ:","وحدة الأصل البشري","حرية التملك","وجوب النفقة","الشورى","يرجع الناس جميعاً إلى أصل واحد."],
+["لماذا نهى الإسلام عن سبّ آلهة الآخرين؟","لأنه يزعزع دعائم التعايش السلمي","لأنه يضيع الوقت فقط","لأنه يمنع التجارة وحدها","لأنه مباح للعلماء فقط","قال تعالى: ﴿ولا تسبوا الذين يدعون من دون الله﴾."],
+["من الخليفة الذي أعطى أهل إيلياء الأمان على أنفسهم وكنائسهم؟","عمر بن الخطاب","أبو بكر الصديق","عثمان بن عفان","علي بن أبي طالب","وهي العهدة العمرية."],
+["أين استقبل النبي صلى الله عليه وسلم وفد نصارى نجران؟","في المسجد","في السوق","خارج المدينة","في الطائف","كان يلتقي وفود غير المسلمين في المسجد."]]},
+{u:2,t:"الحقوق المالية للمرأة في الإسلام",p:72,q:[
+["على مَن تجب نفقة الزوجة إذا كانت ذات مال؟","على زوجها","على نفسها من مالها","على أبيها","على الزوجين مناصفة","نفقة الزوجة على زوجها ولو كانت موسرة."],
+["على مَن تجب نفقة المرأة غير المتزوجة؟","على أوليائها من الرجال كالأب والأخ","عليها وحدها","على جيرانها","لا نفقة لها","أوجبت الشريعة على أوليائها الإنفاق عليها."],
+["ما حكم أخذ الزوج راتب زوجته دون رضاها؟","لا يجوز","يجوز دائماً","يجوز إذا كان راتبها كبيراً","يجوز في أول الشهر","لا يؤخذ من مالها شيء إلا بطيب نفس منها."],
+["أيّ الآتي اسم من أسماء المهر؟","الصداق","الأرش","الجزية","الوقف","الصداق هو المهر، وهو حق خالص للزوجة."],
+["ما حق المرأة في الميراث؟","حق واجب لا يجوز لأحد حرمانها منه","منحة يقررها إخوتها","يسقط إذا تزوجت","يسقط إذا كانت غنية","أقرت الشريعة حقها في الميراث بصرف النظر عن حالتها المادية."]]}
+];
+const app=document.getElementById('app'),SIZE=30,KEY='islamic11-v1';
+let S={cur:null,hist:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.hist))S=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const Q=it=>L[it.l].q[it.q];
+function build(){
+  const base=Math.floor(SIZE/L.length);
+  const extra=[1,2].flatMap(u=>shuf(L.map((x,i)=>x.u===u?i:-1).filter(i=>i>=0)).slice(0,(SIZE-base*L.length)/2));
+  const items=L.flatMap((x,l)=>shuf(x.q.map((_,i)=>i)).slice(0,base+(extra.includes(l)?1:0)).map(q=>({l,q,order:shuf([0,1,2,3]),ans:null})));
+  return {items:shuf(items),i:0};
+}
+function start(){S.cur=build();save();if(location.hash==='#exam')render();else location.hash='exam'}
+const unitList=u=>`<h2>الوحدة ${u===1?'الأولى':'الثانية'}</h2><ol class="lessons">${L.filter(x=>x.u===u).map(x=>`<li><span>${x.t}</span><span>ص ${x.p}</span></li>`).join('')}</ol>`;
+function home(){
+  app.innerHTML=`<h1>اختبار التربية الإسلامية</h1><p class="muted">الصف الحادي عشر، الفصل الأول. ${SIZE} سؤالاً من دروس الوحدتين الأولى والثانية، مع تصحيح وشرح بعد كل إجابة.</p>
+  <div class="row">${S.cur?'<a class="btn" href="#exam">أكمل محاولتك</a><button class="ghost" data-a="start">اختبار جديد</button>':'<button data-a="start">ابدأ الاختبار</button>'}</div>${unitList(1)}${unitList(2)}`;
+}
+function exam(){
+  const c=S.cur;
+  if(!c){app.innerHTML='<h1>الاختبار</h1><p>لا توجد محاولة جارية.</p><button data-a="start">ابدأ الاختبار</button>';return}
+  const it=c.items[c.i],q=Q(it),done=it.ans!==null,n=c.items.length,right=it.ans===0;
+  app.innerHTML=`<p class="muted">السؤال ${c.i+1} من ${n} · ${L[it.l].t}</p><progress max="${n}" value="${c.i+(done?1:0)}" aria-label="تقدمك"></progress>
+  <form id="f"><fieldset><legend>${esc(q[0])}</legend>${it.order.map(k=>{
+    const cls=done?(k===0?'good':k===it.ans?'bad':''):'';
+    const mark=done?(k===0?'<b>✓ الصحيحة</b>':k===it.ans?'<b>✗ إجابتك</b>':''):'';
+    return `<label class="opt ${cls}"><input type="radio" name="c" value="${k}" ${done?'disabled':''} ${it.ans===k?'checked':''}><span>${esc(q[1+k])}</span>${mark}</label>`}).join('')}</fieldset>
+  <div aria-live="polite">${done?`<div class="fb ${right?'good':'bad'}"><strong>${right?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة'}</strong>${esc(q[5])}</div>`:''}</div>
+  <div class="row">${done?`<button type="button" data-a="next">${c.i+1<n?'التالي':'اعرض النتيجة'}</button>`:'<button id="ok" disabled>تأكيد</button>'}<button type="button" class="ghost" data-a="quit">إنهاء دون حفظ</button></div></form>`;
+}
+function next(){
+  const c=S.cur;
+  if(c.i+1<c.items.length){c.i++;save();render();scrollTo(0,0);return}
+  S.hist.unshift({d:new Date().toLocaleDateString('ar-JO'),items:c.items});S.hist=S.hist.slice(0,10);S.cur=null;save();location.hash='results';
+}
+const score=a=>a.items.filter(x=>x.ans===0).length;
+function results(){
+  const a=S.hist[0];
+  if(!a){app.innerHTML='<h1>النتائج</h1><p>لم تُنهِ أي اختبار بعد. تظهر هنا علامتك ومراجعة الدروس.</p><button data-a="start">ابدأ الاختبار</button>';return}
+  const s=score(a),n=a.items.length;
+  const rows=L.map((x,l)=>{const m=a.items.filter(i=>i.l===l),ok=m.filter(i=>i.ans===0).length;return {x,ok,m:m.length}});
+  const miss=a.items.filter(i=>i.ans!==0);
+  app.innerHTML=`<h1>نتيجتك</h1><div class="score">${s} / ${n}</div><p>${Math.round(s/n*100)}%</p>
+  <div class="row"><button data-a="start">اختبار جديد</button></div>
+  <h2>أداؤك حسب الدرس</h2><ol class="lessons">${rows.map(r=>`<li><span>${r.x.t}${r.ok/r.m<.6?' <span class="weak">· راجع الدرس</span>':''}</span><span>${r.ok} من ${r.m}</span></li>`).join('')}</ol>
+  <h2>مراجعة الأخطاء</h2>${miss.length?miss.map(i=>{const q=Q(i);return `<div class="miss"><p><strong>${esc(q[0])}</strong></p><p class="muted">إجابتك: ${esc(q[1+i.ans])}</p><p>الصحيحة: ${esc(q[1])}. ${esc(q[5])}</p></div>`}).join(''):'<p>لا أخطاء في هذه المحاولة.</p>'}
+  ${S.hist.length>1?`<h2>محاولاتك السابقة</h2><ol class="lessons">${S.hist.slice(1).map(h=>`<li><span>${h.d}</span><span>${score(h)} من ${h.items.length}</span></li>`).join('')}</ol>`:''}`;
+}
+function about(){
+  app.innerHTML=`<h1>حول الموقع</h1><p>موقع تدريبي لمادة التربية الإسلامية، الصف الحادي عشر، الفصل الأول، مبني على كتاب الطالب الصادر عن المركز الوطني لتطوير المناهج (نسخة «قيد الإعداد والمراجعة»).</p>
+  <p>بنك الأسئلة ${L.reduce((t,x)=>t+x.q.length,0)} سؤالاً. كل محاولة تأخذ سؤالين أو ثلاثة من كل درس بترتيب عشوائي.</p>
+  <p>تُحفظ محاولاتك في متصفح جهازك فقط. الموقع للتدريب وليس لرصد العلامات.</p><p>إن وجدت خطأ في سؤال فأبلغ معلم المادة.</p>`;
+}
+const views={home,exam,results,about};
+function render(){
+  const v=views[location.hash.slice(1)]?location.hash.slice(1):'home';
+  views[v]();
+  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+}
+app.addEventListener('click',e=>{
+  const a=e.target.closest('[data-a]')?.dataset.a;
+  if(a==='start')start();
+  if(a==='next')next();
+  if(a==='quit'){S.cur=null;save();location.hash='home'}
+});
+app.addEventListener('change',()=>{const b=document.getElementById('ok');if(b)b.disabled=false});
+app.addEventListener('submit',e=>{
+  e.preventDefault();const p=app.querySelector('input:checked'),it=S.cur?.items[S.cur.i];
+  if(!p||!it||it.ans!==null)return;
+  it.ans=Number(p.value);save();render();app.querySelector('[data-a=next]').focus();
+});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();
+</script>
+
+</body></html>
